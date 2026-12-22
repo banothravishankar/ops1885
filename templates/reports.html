@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}<h1>Reports</h1>
+<div class="card"><form class="row"><label>Month<br><input type="month"
+                name="month"
+                value="{{m}}"></label><button>Show</button></form></div>
+<div class="card scroll"><h2>Client revenue,
+        {{m}}</h2><table><tr><th>Client</th><th>Orders</th><th>On-time</th><th>Revenue</th><th>COD
+                collected</th><th>Km</th></tr>
+        {% for c,o,p,r,cod,km in client
+        %}<tr><td>{{c}}</td><td>{{o}}</td><td>{{p}}%</td><td>{{r|aed}}</td><td>{{cod|aed}}</td><td>{{"{:,.0f}".format(km)}}</td></tr>{%
+        else %}<tr><td colspan="6">No data.</td></tr>{% endfor %}</table></div>
+<div class="grid2"><div class="card scroll"><h2>Fines and
+            deductions</h2><table><tr><th>Type</th><th>Count</th><th>Amount</th></tr>{%
+            for k,n,a in fines
+            %}<tr><td>{{k}}</td><td>{{n}}</td><td>{{a|aed}}</td></tr>{% else
+            %}<tr><td colspan="3">None.</td></tr>{% endfor %}</table></div>
+    <div class="card scroll"><h2>Document expiry (next 60
+            days)</h2><table><tr><th>Who</th><th>Document</th><th>Expires</th><th>Days</th></tr>
+            {% for w,l,d,left,_ in alerts
+            %}<tr><td>{{w}}</td><td>{{l}}</td><td>{{d}}</td><td
+                    class="{{'neg' if left<0}}">{{left}}</td></tr>{% else
+            %}<tr><td colspan="4">Nothing expiring.</td></tr>{% endfor
+            %}</table></div></div>
+<div class="card"><h2>Download data</h2><p>{% for t in tables %}<a class="btn"
+            href="{{url_for('export',name=t)}}">{{t}}.csv</a> {% endfor %}<a
+            class="btn" href="{{url_for('download_db')}}">Database
+            file</a></p></div>{% endblock %}

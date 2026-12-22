@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}<h1>{{r.name}}
+    <small>{{r.code}}</small></h1>
+<div
+    class="kpis"><div><strong>{{r.client}}</strong>Client</div><div><strong>{{r.status}}</strong>Status</div><div><strong>{{r.vehicle.plate
+            if r.vehicle else '-'}}</strong>Vehicle</div>
+    <div><strong>{{r.base_salary|aed}}</strong>Base + {{r.allowance|aed}}
+        allowance</div><div><strong>{{r.rate_per_order}}</strong>AED per
+        order</div></div>
+<div class="card"><h2>Orders, last 30 days</h2><canvas id="c"
+        height="70"></canvas></div>
+<div class="grid2"><div
+        class="card scroll"><h2>Payslips</h2><table><tr><th>Month</th><th>Orders</th><th>Bonus</th><th>Net</th><th></th></tr>
+            {% for p in pays
+            %}<tr><td>{{p.month}}</td><td>{{p.orders}}</td><td>{{p.bonus|aed}}</td><td>{{p.net|aed}}</td><td><a
+                        href="{{url_for('payslip',pid=p.id)}}">PDF</a></td></tr>{%
+            else %}<tr><td colspan="5">No payroll yet.</td></tr>{% endfor
+            %}</table></div>
+    <div class="card scroll"><h2>Department
+            cases</h2><table><tr><th>Dept</th><th>Stage</th><th>Due</th></tr>
+            {% for c in cases
+            %}<tr><td>{{TITLES[c.dept]}}</td><td>{{c.stage}}</td><td>{{c.due or
+                    '-'}}</td></tr>{% else %}<tr><td colspan="3">No
+                    cases.</td></tr>{% endfor %}</table></div></div>
+<script>new Chart(c,{type:'bar',data:{labels:{{labels|tojson}},datasets:[{label:'Orders',data:{{orders|tojson}},backgroundColor:'#0b2545'}]}});</script>{%
+endblock %}

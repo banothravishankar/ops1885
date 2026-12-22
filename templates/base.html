@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport"
+            content="width=device-width,initial-scale=1">
+        <title>1885 Delivery Services | Management</title>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+        <style>
+:root{--ink:#14202b;--navy:#0b2545;--bg:#eef2f6;--line:#d5dde6;--accent:#e8590c;--ok:#1b7f5c;--bad:#c0392b;--warn:#b7791f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh}
+aside{width:210px;background:var(--navy);color:#cbd9e8;padding:16px 0;flex-shrink:0}
+aside b{display:block;color:#fff;font-size:18px;padding:0 18px 2px}aside small{display:block;padding:0 18px 14px;color:#8fa6bd}
+aside a{display:block;color:#cbd9e8;text-decoration:none;padding:7px 18px;border-left:3px solid transparent}
+aside a:hover,aside a:focus-visible{background:#13335c;color:#fff;border-left-color:var(--accent)}
+main{flex:1;padding:22px;min-width:0}h1{margin:0 0 14px;font-size:24px}h2{font-size:17px;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpis div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:10px 12px}.kpis strong{display:block;font-size:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll{overflow-x:auto}input,select,button{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:4px}
+button,.btn{background:var(--navy);color:#fff;border-color:var(--navy);cursor:pointer;text-decoration:none;display:inline-block;padding:6px 10px;border-radius:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent)}
+form.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}form.row label{font-size:13px;display:block}
+.flash{background:#fff3e0;border:1px solid var(--accent);padding:8px 12px;margin-bottom:14px;border-radius:4px}
+.High,.neg{color:var(--bad);font-weight:600}.Medium{color:var(--warn);font-weight:600}.Low,.pos{color:var(--ok);font-weight:600}
+.tag{background:#e3ebf3;border-radius:10px;padding:1px 8px;font-size:13px}
+@media(max-width:760px){body{display:block}aside{width:auto;display:flex;flex-wrap:wrap;padding:8px}aside b,aside small{display:none}}
+</style></head><body>
+        {% if current_user.is_authenticated %}<aside><b>1885
+                Delivery</b><small>Management console</small>
+            <a href="{{url_for('dashboard')}}">Dashboard</a><a
+                href="{{url_for('operations')}}">Operations</a><a
+                href="{{url_for('riders')}}">Riders</a>
+            <a href="{{url_for('vehicles')}}">Vehicles</a>{% for k,v in
+            TITLES.items() %}<a href="{{url_for('dept',dept=k)}}">{{v}}</a>{%
+            endfor %}
+            <a href="{{url_for('payroll')}}">Payroll</a><a
+                href="{{url_for('reports')}}">Reports</a><a
+                href="{{url_for('ai_page')}}">AI insights</a><a
+                href="{{url_for('logout')}}">Log out</a></aside>{% endif %}
+        <main>{% for m in get_flashed_messages() %}<div
+                class="flash">{{m}}</div>{% endfor %}{% block body %}{% endblock
+            %}</main></body></html>

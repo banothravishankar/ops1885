@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}<h1>AI insights from rider data</h1>
+<div class="card"><h2>Management summary</h2>
+    {% if text %}<pre
+        style="white-space:pre-wrap;font:inherit">{{text}}</pre><small>Source:
+        {{src}}</small>
+    {% else %}<form method="post"><button>Generate summary</button></form>
+    <small>{{ 'Uses Claude via ANTHROPIC_API_KEY.' if has_key else
+        'No ANTHROPIC_API_KEY set, so this gives a rule-based summary. Set the key for Claude-written insights.'
+        }}</small>{% endif %}</div>
+<div class="kpis"><div><strong>{{stats.forecast_total}}</strong>Forecast orders,
+        next 14 days ({{stats.forecast_dir}})</div><div><strong
+            class="neg">{{stats.high}}</strong>High-risk
+        riders</div><div><strong>{{stats.expiring}}</strong>Expiring
+        documents</div></div>
+<div class="card scroll"><h2>Rider performance and attrition risk (last 28
+        days)</h2>
+    <table><tr><th>Rider</th><th>Client</th><th>Orders/day</th><th>On-time</th><th>2-week
+                trend</th><th>Score</th><th>Risk</th><th>Why</th></tr>
+        {% for x in res %}<tr><td><a
+                    href="{{url_for('rider',rid=x.rid)}}">{{x.name}}</a></td><td>{{x.client}}</td><td>{{x.avg}}</td><td>{{x.ontime}}%</td>
+            <td
+                class="{{'neg' if x.trend<-10 else 'pos' if x.trend>10}}">{{x.trend}}%</td><td>{{x.score}}</td><td
+                class="{{x.level}}">{{x.level}}</td><td>{{x.why}}</td></tr>{%
+        endfor %}</table>
+    <p><small>Score blends orders per day against the fleet average (60%) and
+            on-time rate (40%). Risk adds points for falling orders, low
+            on-time, fines, absence and expiring documents. These are indicators
+            for a manager to review, not decisions about a
+            rider.</small></p></div>{% endblock %}

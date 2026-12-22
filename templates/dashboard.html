@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block body %}<h1>Dashboard</h1>
+<div class="kpis"><div><strong>{{k.riders}}</strong>Active
+        riders</div><div><strong>{{k.onboard}}</strong>Onboarding</div>
+    <div><strong>{{"{:,}".format(k.today)}}</strong>Orders
+        today</div><div><strong>{{"{:,}".format(k.orders)}}</strong>Orders, 30
+        days</div>
+    <div><strong>{{k.ontime}}%</strong>On-time, 30
+        days</div><div><strong>{{k.fleet}}</strong>Vehicles active</div>
+    <div><strong>{{k.cases}}</strong>Open dept cases</div><div><strong
+            class="{{'neg' if k.alerts}}">{{k.alerts}}</strong>Expiry
+        alerts</div></div>
+<div class="card"><h2>Daily orders with 14-day AI forecast</h2><canvas id="c1"
+        height="90"></canvas></div>
+<div class="grid2"><div class="card"><h2>Orders by client</h2><canvas
+            id="c2"></canvas></div>
+    <div class="card"><h2>On-time % by client</h2><canvas
+            id="c3"></canvas></div>
+    <div class="card"><h2>Top 10 riders (30 days)</h2><canvas
+            id="c4"></canvas></div>
+    <div class="card"><h2>Revenue vs payroll cost (AED)</h2><canvas
+            id="c5"></canvas></div></div>
+<script>const D={{data|tojson}};const P=['#0b2545','#e8590c','#1b7f5c','#6c5ce7','#b7791f'];
+new Chart(c1,{type:'line',data:{labels:D.labels,datasets:[{label:'Actual',data:D.actual,borderColor:'#0b2545',tension:.3},{label:'Forecast',data:D.forecast,borderColor:'#e8590c',borderDash:[6,4],tension:.3}]}});
+new Chart(c2,{type:'doughnut',data:{labels:D.clients,datasets:[{data:D.c_orders,backgroundColor:P}]}});
+new Chart(c3,{type:'bar',data:{labels:D.clients,datasets:[{label:'On-time %',data:D.c_ontime,backgroundColor:'#1b7f5c'}]},options:{scales:{y:{min:70,max:100}}}});
+new Chart(c4,{type:'bar',data:{labels:D.top,datasets:[{label:'Orders',data:D.top_o,backgroundColor:'#0b2545'}]},options:{indexAxis:'y'}});
+new Chart(c5,{type:'bar',data:{labels:D.months,datasets:[{label:'Revenue',data:D.rev,backgroundColor:'#1b7f5c'},{label:'Payroll',data:D.cost,backgroundColor:'#e8590c'}]}});</script>{%
+endblock %}

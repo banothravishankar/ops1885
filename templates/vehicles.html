@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}<h1>Vehicle onboarding</h1>
+<div class="card"><form method="post" class="row"><label>Plate<br><input
+                name="plate" required></label>
+        <label>Type<br><select name="kind"><option>Bike</option><option>Dry
+                    Van</option><option>Chiller Van</option><option>Dry
+                    Canter</option><option>MPV</option></select></label>
+        <label>Model<br><input name="model"></label><label>Mulkiya
+            expiry<br><input type="date" name="mulkiya"></label><button>Add
+            vehicle</button></form></div>
+<div
+    class="card scroll"><table><tr><th>Plate</th><th>Type</th><th>Model</th><th>Mulkiya
+                expiry</th><th>Status</th></tr>
+        {% for v in items
+        %}<tr><td>{{v.plate}}</td><td>{{v.kind}}</td><td>{{v.model}}</td><td
+                class="{{'neg' if v.mulkiya_expiry and (v.mulkiya_expiry-today).days<60}}">{{v.mulkiya_expiry
+                or '-'}}</td>
+            <td><form method="post"
+                    action="{{url_for('vehicle_status',vid=v.id)}}"><select
+                        name="status" onchange="this.form.submit()"
+                        aria-label="Status">
+                        {% for s in ['Onboarding','Active','Maintenance']
+                        %}<option {{'selected' if s==v.status}}>{{s}}</option>{%
+                        endfor %}</select></form></td></tr>{% endfor
+        %}</table></div>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}<h1>Payroll</h1>
+<div class="card"><form method="post" class="row"><label>Month<br><input
+                type="month" name="month"
+                value="{{m}}"></label><button>Calculate payroll</button></form>
+    <p><small>Bonus rules (editable in app.py): {% for t,b in bonus_rules
+            %}{{t}}+ orders = AED {{b}}; {% endfor %}plus AED {{ob[2]}} if
+            {{ob[0]}}+ orders and {{ob[1]}}%+ on-time. Fines are
+            deducted.</small></p></div>
+<div class="kpis"><div><strong>{{total|aed}}</strong>Total net
+        payroll</div><div><strong>{{bonus|aed}}</strong>Total
+        bonuses</div><div><strong>{{rows|length}}</strong>Riders
+        paid</div></div>
+<div
+    class="card scroll"><table><tr><th>Rider</th><th>Orders</th><th>On-time</th><th>Base</th><th>Allow.</th><th>Order
+                pay</th><th>Bonus</th><th>Fines</th><th>Net</th><th>Payslip</th></tr>
+        {% for p in rows
+        %}<tr><td>{{p.rider.name}}</td><td>{{p.orders}}</td><td>{{p.on_time_pct}}%</td><td>{{p.base|aed}}</td><td>{{p.allowance|aed}}</td><td>{{p.order_pay|aed}}</td>
+            <td>{{p.bonus|aed}}</td><td>{{p.deductions|aed}}</td><td><b>{{p.net|aed}}</b></td><td><a
+                    href="{{url_for('payslip',pid=p.id)}}">PDF</a></td></tr>
+        {% else %}<tr><td colspan="10">No payroll for {{m}}. Choose Calculate
+                payroll.</td></tr>{% endfor %}</table></div>{% endblock %}

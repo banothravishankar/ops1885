@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}<h1>{{TITLES[dept]}} department</h1>
+<div class="card"><h2>Open a case</h2><form method="post"
+        class="row"><label>Rider<br><select name="rider_id">{% for r in riders
+                %}<option value="{{r.id}}">{{r.name}} ({{r.status}})</option>{%
+                endfor %}</select></label>
+        <label>Due<br><input type="date" name="due"></label><label>Cost
+            AED<br><input type="number" step="0.01" name="cost"
+                style="width:100px"></label>
+        <label>Note<br><input name="note"></label><button>Open
+            case</button></form>
+    <p><small>Stages: {{stages|join(' > ')}}{% if dept=='visa' %}. Completing a
+            visa case activates an Onboarding rider.{% endif
+            %}</small></p></div>
+<div
+    class="card scroll"><table><tr><th>Rider</th><th>Stage</th><th>Due</th><th>Cost</th><th>Note</th><th></th></tr>
+        {% for c in items %}<tr><td>{{c.rider.name}}</td><td><span
+                    class="tag">{{c.stage}}</span></td><td
+                class="{{'neg' if c.due and c.due<today and c.stage!='Completed'}}">{{c.due
+                or '-'}}</td><td>{{c.cost|aed}}</td><td>{{c.note}}</td>
+            <td>{% if c.stage!='Completed' %}<form method="post"
+                    action="{{url_for('case_next',cid=c.id)}}"><button>Move to
+                        next stage</button></form>{% endif %}</td></tr>{% endfor
+        %}</table></div>{% endblock %}
